@@ -705,6 +705,10 @@ arxiv 2025. [[PDF](https://arxiv.org/abs/2503.22622)] [[Project](https://zero4dv
 *Hongyu Zhang, Yufan Deng, Shenghai Yuan, Peng Jin, Zesen Cheng, Yian Zhao, Chang Liu, Jie Chen.*<br>
 arxiv 2025. [[PDF](https://arxiv.org/abs/2503.14428)] [[Project](https://hong-yu-zhang.github.io/MagicComp-Page/)] [[Code]](https://github.com/Hong-yu-Zhang/MagicComp)<br>
 
+**Inference-Time Text-to-Video Alignment with Diffusion Latent Beam Search.**<br>
+*Yuta Oshima, Masahiro Suzuki, Yutaka Matsuo, Hiroki Furuta.*<br>
+NeurIPS 2025. [[PDF](https://arxiv.org/abs/2501.19252)] [[Project](https://sites.google.com/view/t2v-dlbs)] [[Code](https://github.com/shim0114/T2V-Diffusion-Search)]<br>
+
 **MotionMaster: Training-free Camera Motion Transfer For Video Generation.**<br>
 *Teng Hu, Jiangning Zhang, Ran Yi, Yating Wang, Hongrui Huang, Jieyu Weng, Yabiao Wang, Lizhuang Ma.*<br>
 ACM MM 2024. [[PDF](https://arxiv.org/abs/2404.15789)] [[Code]](https://github.com/sjtuplayer/MotionMaster)<br>
