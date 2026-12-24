@@ -4,6 +4,7 @@ This repository collects recent training-free algorithms relevant to visual gene
 If you find any missed resources or errors, feel free to open an issue or make a pull request.
 
 <a name="top"></a>
+
 ## 📚 Table of Contents
 - [Image Generation](#image-generation)
 - [Image Manipulation](#image-manipulation)
@@ -15,11 +16,41 @@ If you find any missed resources or errors, feel free to open an issue or make a
 - [3D Manipulation](#3d-manipulation)
 - [4D Manipulation](#4d-manipulation)
 
+<details>
+<summary>Single-GPU memory and hardware for selected methods</summary>
+
+The figures below come from the authors’ repositories. Peak memory depends on the model, resolution, precision and batch size. A tested GPU may have more memory than the method needs.
+
+| Method | Task | Reported hardware or memory | Configuration |
+| --- | --- | --- | --- |
+| [EMAG](https://github.com/drkkgy/EMAG) | Image generation | 16.96 GB peak for EMAG-Q, 29.58 GB for EMAG | SD3-Medium, 1024 × 1024, 28 steps, batch size 1 |
+| [Scheduled Style Injection](https://github.com/ameyskulkarni/scheduled_style_injection) | Style transfer | At least 20 GB | Tested on an RTX 3090 |
+| [AR-Edit](https://github.com/marghovo/AR-Edit) | Video editing | At least 24 GB | The text encoder moves to the CPU below 40 GB |
+| [OmniText](https://github.com/KAIST-VICLab/OmniText) | Text manipulation | At least 24 GB for removal, 48 GB for other tasks | Includes text insertion and editing |
+| [HRDiT](https://github.com/zylwithxy/HRDiT) | Image generation | About 36 GiB peak at 2048 × 2048 and 46 GiB at 4096 × 4096 | FLUX.1-dev, FP16 |
+| [MemRoPE](https://github.com/YoungRaeKimm/MemRoPE) | Long video generation | At least 40 GB on one GPU | LongLive or Self Forcing |
+| [SimEdit](https://github.com/zju-pi/SimEdit) | Image editing | About 48 GB | FLUX.1-dev, 512 × 512 |
+| [SpaceControl](https://github.com/spacecontrol3d/spacecontrol) | 3D generation | Tested on an RTX 3090 | CUDA 12.8, PyTorch 2.8.0 |
+
+</details>
+
 ## Image Generation
+
+**Restoring Semantic Fidelity for Training-Free High-Resolution Image Generation in Diffusion Transformers.**<br>
+*Junjie Li, Zengbin Wang, Gaoxiang Li, Muyi Sun, Yixin Zhang, Man Zhang.*<br>
+ACM MM 2026. [[PDF](https://arxiv.org/pdf/2611.01696)] [[Code](https://github.com/ljjcoder/Restoring-Semantic-Fidelity)]<br>
+
+**HRDiT: Training-Free High-Resolution Image Generation with Off-the-Shelf Diffusion Transformer Models.**<br>
+*Yu Xue, Haoxuan Qu, Zhuoling Li, Hongbin Xu, Jianxiong Yin, Simon See, Hossein Rahmani, Jun Liu.*<br>
+ECCV 2026. [[PDF](https://arxiv.org/pdf/2608.07003)] [[Code](https://github.com/zylwithxy/HRDiT)]<br>
+
+**Analyzing and Improving Training-Free Fast Sampling of Text-to-Image Diffusion Models.**<br>
+*Zhenyu Zhou, Defang Chen, Siwei Lyu, Chun Chen, Can Wang.*<br>
+ECCV 2026. [[PDF](https://arxiv.org/pdf/2603.00763)] [[Code](https://github.com/zju-pi/TORS)]<br>
 
 **PixelRush: Ultra-Fast, Training-Free High-Resolution Image Generation via One-step Diffusion.**<br>
 *Hong-Phuc Lai, Phong Nguyen, Anh Tran.*<br>
-arxiv 2026. [[PDF](https://arxiv.org/abs/2602.12769)]<br>
+CVPR 2026. [[PDF](https://arxiv.org/abs/2602.12769)] [[Project](https://qualcomm-ai-research.github.io/PixelRush/)] [[Code](https://github.com/Qualcomm-AI-research/fast-highres-t2i)]<br>
 
 **Look-Ahead and Look-Back Flows: Training-Free Image Generation with Trajectory Smoothing.**<br>
 *Yan Luo, Henry Huang, Todd Y. Zhou, Mengyu Wang.*<br>
@@ -44,6 +75,10 @@ arxiv 2025. [[PDF](https://arxiv.org/abs/2512.23245)]  [[Project]](https://minju
 **AnyMS: Bottom-up Attention Decoupling for Layout-guided and Training-free Multi-subject Customization.**<br>
 *Binhe Yu, Zhen Wang, Kexin Li, Yuqian Yuan, Wenqiao Zhang, Long Chen, Juncheng Li, Jun Xiao, Yueting Zhuang.*<br>
 arxiv 2025. [[PDF](https://arxiv.org/abs/2512.23537)]<br>
+
+**EMAG: Self-Rectifying Diffusion Sampling with Exponential Moving Average Guidance.**<br>
+*Ankit Yadav, Ta Duc Huy, Lingqiao Liu.*<br>
+ECCV 2026. [[PDF](https://arxiv.org/pdf/2512.17303)] [[Code](https://github.com/drkkgy/EMAG)]<br>
 
 **TextGuider: Training-Free Guidance for Text Rendering via Attention Alignment.**<br>
 *Kanghyun Baek, Sangyub Lee, Jin Young Choi, Jaewoo Song, Daemin Park, Jooyoung Choi, Chaehun Shin, Bohyung Han, Sungroh Yoon.*<br>
@@ -181,9 +216,9 @@ arxiv 2025. [[PDF](https://arxiv.org/abs/2505.20525)]<br>
 *Yohai Mazuz, Janna Bruner, Lior Wolf.*<br>
 arxiv 2025. [[PDF](https://arxiv.org/abs/2505.20626)] [[Project]](https://jbruner23.github.io/consistyle/)<br>
 
-**ISAC: Training-Free Instance-to-Semantic Attention Control for Improving Multi-Instance Generation.**<br>
-*Sanghyun Jo, Wooyeol Lee, Ziseok Lee, Kyungsu Kim.*<br>
-arxiv 2025. [[PDF](https://arxiv.org/abs/2505.20935)]<br>
+**ISAC: Training-Free Instance-to-Semantic Attention Control for Multi-Instance Generation.**<br>
+*Sanghyun Jo, Wooyeol Lee, Ziseok Lee, Jonghyun Choi, Jaesik Park, Kyungsu Kim.*<br>
+ECCV 2026. [[PDF](https://arxiv.org/abs/2505.20935)] [[Project](https://shjo-april.github.io/ISAC/)] [[Code](https://github.com/shjo-april/ISAC)]<br>
 
 **ExpertGen: Training-Free Expert Guidance for Controllable Text-to-Face Generation.**<br>
 *Liang Shi, Yun Fu.*<br>
@@ -341,6 +376,22 @@ ICCV 2023. [[PDF](https://arxiv.org/abs/2307.10816)] [[Code]](https://github.com
 
 ## Image Manipulation
 
+**Conditioning Matters: Stabilizing Inversion and Attention in Diffusion Image Editing.**<br>
+*Zheyuan Zhan, Hongchen Li, Can Wang, Yinfei Ma, Mingzhen Huang, Ruoshi Bai, Jiawei Chen, Siwei Lyu, Defang Chen.*<br>
+ECML PKDD 2026. [[PDF](https://arxiv.org/pdf/2606.14125)] [[Code](https://github.com/zju-pi/SimEdit)]<br>
+
+**SAM-Flow: Source-Anchored Masked Flow for Training-Free Image Editing.**<br>
+*Haowang Cui, Rui Chen, Tao Luo, Tao Guo, Zheng Qin, Jiaze Wang.*<br>
+arXiv 2026. [[PDF](https://arxiv.org/pdf/2606.06228)] [[Code](https://github.com/chwbob/Sam-Flow)]<br>
+
+**DirectEdit: Step-Level Accurate Inversion for Flow-Based Image Editing.**<br>
+*Desong Yang, Mang Ye.*<br>
+ICML 2026. [[PDF](https://arxiv.org/pdf/2605.02417)] [[Project](https://desongyang.github.io/Directedit/)] [[Code](https://github.com/Tr1stesse/DirectEdit)]<br>
+
+**The Unreasonable Effectiveness of Text Embedding Interpolation for Continuous Image Steering.**<br>
+*Yigit Ekin, Yossi Gandelsman.*<br>
+NeurIPS 2026. [[PDF](https://arxiv.org/pdf/2603.17998)] [[Project](https://yigitekin.github.io/diffusion-sliders/)] [[Code](https://github.com/YigitEkin/diffusion-sliders)]<br>
+
 **TalkPhoto: A Versatile Training-Free Conversational Assistant for Intelligent Image Editing.**<br>
 *Yujie Hu, Zecheng Tang, Xu Jiang, Weiqi Li, Jian Zhang.*<br>
 arxiv 2026. [[PDF](https://arxiv.org/abs/2601.01915)]<br>
@@ -352,6 +403,10 @@ arxiv 2026. [[PDF](https://arxiv.org/abs/2601.00535)]<br>
 **FreeInpaint: Tuning-free Prompt Alignment and Visual Rationality Enhancement in Image Inpainting.**<br>
 *Chao Gong, Dong Li, Yingwei Pan, Jingjing Chen, Ting Yao, Tao Mei.*<br>
 AAAI 2026. [[PDF](https://arxiv.org/abs/2512.21104)] [[Code]](https://github.com/CharlesGong12/FreeInpaint)<br>
+
+**FreqEdit: Preserving High-Frequency Features for Robust Multi-Turn Image Editing.**<br>
+*Yucheng Liao, Jiajun Liang, Kaiqian Cui, Baoquan Zhao, Haoran Xie, Wei Liu, Qing Li, Xudong Mao.*<br>
+CVPR 2026. [[PDF](https://arxiv.org/pdf/2512.01755)] [[Project](https://freqedit.github.io/)] [[Code](https://github.com/FreqEdit/FreqEdit)]<br>
 
 **Reversible Inversion for Training-Free Exemplar-guided Image Editing.**<br>
 *Yuke Li, Lianli Gao, Ji Zhang, Pengpeng Zeng, Lichuan Xiang, Hongkai Wen, Heng Tao Shen, Jingkuan Song.*<br>
@@ -371,7 +426,7 @@ arxiv 2025. [[PDF](https://arxiv.org/abs/2510.25590)] [[Code]](https://github.co
 
 **OmniText: A Training-Free Generalist for Controllable Text-Image Manipulation.**<br>
 *Agus Gunawan, Samuel Teodoro, Yun Chen, Soo Ye Kim, Jihyong Oh, Munchurl Kim.*<br>
-arxiv 2025. [[PDF](https://arxiv.org/abs/2510.24093)] [[Project](https://kaist-viclab.github.io/omnitext-site)]<br>
+ICLR 2026. [[PDF](https://arxiv.org/abs/2510.24093)] [[Project](https://kaist-viclab.github.io/omnitext-site)] [[Code](https://github.com/KAIST-VICLab/OmniText)]<br>
 
 **ConsistEdit: Highly Consistent and Precise Training-free Visual Editing.**<br>
 *Zixin Yin, Ling-Hao Chen, Lionel Ni, Xili Dai.*<br>
@@ -509,6 +564,10 @@ CVPR 2023. [[PDF](https://arxiv.org/pdf/2211.12572.pdf)] [[Project](https://pnp-
 
 ## Style Transfer
 
+**Scheduled Style Injection: Expanding the Style-Content Pareto Frontier in Training-Free Diffusion-based Style Transfer.**<br>
+*Amey Sunil Kulkarni.*<br>
+CVPR Workshops (NTIRE) 2026. [[PDF](https://arxiv.org/pdf/2605.26538)] [[Code](https://github.com/ameyskulkarni/scheduled_style_injection)]<br>
+
 **SceneTextStylizer: A Training-Free Scene Text Style Transfer Framework with Diffusion Model.**<br>
 *Honghui Yuan, Keiji Yanai.*<br>
 arxiv 2025. [[PDF](https://arxiv.org/abs/2510.10910)]<br>
@@ -592,6 +651,18 @@ ECCV 2024. [[PDF](https://arxiv.org/pdf/2404.06425)] [[Project](https://ttchenga
 [🔝 Return to Top](#top)
 
 ## Video Generation
+
+**HyperVAttention: Efficient Sparse Attention with Spatio-Temporal Clustering for Video Diffusion.**<br>
+*Dongyeun Lee, Amir Zandieh, Vahab Mirrokni, Junmo Kim, Insu Han.*<br>
+NeurIPS 2026. [[PDF](https://arxiv.org/pdf/2607.03012)] [[Code](https://github.com/LeeDongYeun/HyperVAttention)]<br>
+
+**Advancing Narrative Long Video Generation via Training-Free Identity-Aware Memory.**<br>
+*Jinzhuo Liu, Jiangning Zhang, Wencan Jiang, Yabiao Wang, Dingkang Liang, Zhucun Xue, Ran Yi, Yong Liu.*<br>
+NeurIPS 2026. [[PDF](https://arxiv.org/pdf/2605.18733)] [[Project](https://eddie0521.github.io/projects/iamflow/)] [[Code](https://github.com/Eddie0521/IAMFlow)]<br>
+
+**MemRoPE: Training-Free Infinite Video Generation via Evolving Memory Tokens.**<br>
+*Youngrae Kim, Qixin Hu, C.-C. Jay Kuo, Peter A. Beerel.*<br>
+ECCV 2026. [[PDF](https://arxiv.org/pdf/2603.12513)] [[Project](https://memrope.github.io/)] [[Code](https://github.com/YoungRaeKimm/MemRoPE)]<br>
 
 **SwitchCraft: Training-Free Multi-Event Video Generation with Attention Controls.**<br>
 *Qianxun Xu, Chenxi Song, Yujun Cai, Chi Zhang.*<br>
@@ -717,17 +788,33 @@ ACM MM 2024. [[PDF](https://arxiv.org/abs/2404.15789)] [[Code]](https://github.c
 
 ## Video Manipulation
 
+**AR-Edit: Training-Free Autoregressive Video Editing without Inversion.**<br>
+*Hovhannes Margaryan, Quentin Bammey, Christian Sandor, Vicky Kalogeiton.*<br>
+NeurIPS 2026. [[PDF](https://arxiv.org/pdf/2611.09795)] [[Code](https://github.com/marghovo/AR-Edit)]<br>
+
+**One Editor, Many Edits: A Unified Training-Free Framework for Diverse Video Editing.**<br>
+*Adheesh Sunil Juvekar, Onkar Kishor Susladkar, Kiet A. Nguyen, Muntasir Wahed, Nabeel Bashir, Xiaona Zhou, Tianjiao Yu, Vedant Shah, Ismini Lourentzou.*<br>
+arXiv 2026. [[PDF](https://arxiv.org/pdf/2609.04190)] [[Code](https://github.com/PLAN-Lab/EditVid)]<br>
+
+**IDAG-Edit: Multi-Object Video Editing via Instance-Decoupled Attention and Guidance.**<br>
+*Yuan-Zhih Lin, Huu-Thang Nguyen, Huu-Phu Do, Hong-Han Shuai, Ching-Chun Huang.*<br>
+ICIP 2026. [[PDF](https://arxiv.org/pdf/2606.22042)] [[Project](https://louislin0128.github.io/IDAG_Edit_Page/)] [[Code](https://github.com/nycu-acm/IDAG_Edit)]<br>
+
+**StreamEdit: Training-Free Video Editing via Few-Step Streaming Video Generation.**<br>
+*Guanlong Jiao, Chenyangguang Zhang, Jia Jun Cheng Xian, Zewei Zhang, Renjie Liao.*<br>
+ECCV 2026. [[PDF](https://arxiv.org/pdf/2605.21466)] [[Project](https://dsl-lab.github.io/StreamEdit/)] [[Code](https://github.com/DSL-Lab/StreamEdit)]<br>
+
 **FlowMotion: Training-Free Flow Guidance for Video Motion Transfer.**<br>
 *Zhen Wang, Youcan Xu, Jun Xiao, Long Chen.*<br>
-arxiv 2026. [[PDF](https://arxiv.org/abs/2603.06289)]<br>
+CVPR 2026. [[PDF](https://arxiv.org/abs/2603.06289)] [[Code](https://github.com/HKUST-LongGroup/FlowMotion)]<br>
 
 **VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping.**<br>
 *Sanoojan Baliah, Yohan Abeysinghe, Rusiru Thushara, Khan Muhammad, Abhinav Dhall, Karthik Nandakumar, Muhammad Haris Khan.*<br>
 WACV 2026. [[PDF](https://arxiv.org/abs/2602.07835)] [[Code](https://github.com/Sanoojan/VFace)]<br>
 
-**Object-WIPER : Training-Free Object and Associated Effect Removal in Videos.**<br>
+**Object-WIPER: Training-Free Object and Associated Effect Removal in Videos.**<br>
 *Saksham Singh Kushwaha, Sayan Nag, Yapeng Tian, Kuldeep Kulkarni.*<br>
-arxiv 2026. [[PDF](https://arxiv.org/abs/2601.06391)] [[Project](https://sakshamsingh1.github.io/object_wiper_webpage/)]<br>
+CVPR 2026. [[PDF](https://arxiv.org/abs/2601.06391)] [[Project](https://sakshamsingh1.github.io/object_wiper_webpage/)]<br>
 
 **FAME: Fairness-aware Attention-modulated Video Editing.**<br>
 *Zhangkai Wu, Xuhui Fan, Zhongyuan Xie, Kaize Shi, Zhidong Li, Longbing Cao.*<br>
@@ -793,13 +880,21 @@ ICLR 2024. [[PDF](https://arxiv.org/pdf/2307.10373.pdf)] [[Project](https://diff
 
 ## 3D Generation
 
+**STAGE: Subspace-Targeted Affine Generative Erasure for Text-to-3D Models.**<br>
+*Karol Dziekan, Przemysław Spurek, Dawid Malarz.*<br>
+arXiv 2026. [[PDF](https://arxiv.org/pdf/2610.01302)] [[Project](https://gmum.github.io/STAGE/)] [[Code](https://github.com/gmum/STAGE)]<br>
+
 **TTSA3R: Training-Free Temporal-Spatial Adaptive Persistent State for Streaming 3D Reconstruction.**<br>
 *Zhijie Zheng, Xinhao Xiang, Jiawei Zhang.*<br>
-arxiv 2026. [[PDF](https://arxiv.org/abs/2601.22615)]<br>
+arxiv 2026. [[PDF](https://arxiv.org/abs/2601.22615)] [[Code](https://github.com/anonus2357/ttsa3r)]<br>
 
 **FreeFix: Boosting 3D Gaussian Splatting via Fine-Tuning-Free Diffusion Models.**<br>
 *Hongyu Zhou, Zisen Shao, Sheng Miao, Pan Wang, Dongfeng Bai, Bingbing Liu, Yiyi Liao.*<br>
 arxiv 2026. [[PDF](https://arxiv.org/abs/2601.20857)] [[Project](https://xdimlab.github.io/freefix/)] [[Code]](https://github.com/hyzhou404/FreeFix)<br>
+
+**SpaceControl: Introducing Test-Time Spatial Control to 3D Generative Modeling.**<br>
+*Elisabetta Fedele, Francis Engelmann, Ian Huang, Or Litany, Marc Pollefeys, Leonidas Guibas.*<br>
+ICLR 2026. [[PDF](https://arxiv.org/pdf/2512.05343)] [[Project](https://spacecontrol3d.github.io/)] [[Code](https://github.com/spacecontrol3d/spacecontrol)]<br>
 
 **Fast3Dcache: Training-free 3D Geometry Synthesis Acceleration.**<br>
 *Mengyu Yang, Yanming Yang, Chenyi Xu, Chenxi Song, Yufan Zuo, Tong Zhao, Ruibo Li, Chi Zhang.*<br>
@@ -817,13 +912,17 @@ arxiv 2025. [[PDF](https://arxiv.org/abs/2510.23880)]<br>
 
 ## 3D Manipulation
 
+**TanGO: Training-Free 3D Editing via Tangent-Space Guidance and Optimization.**<br>
+*Siwoo Lim, Sunjae Yoon, Gwanhyeong Koo, Hyeonseo Yun, Chang D. Yoo.*<br>
+ECCV 2026. [[PDF](https://arxiv.org/pdf/2607.14927)] [[Code](https://github.com/siw00-lim/TanGO)]<br>
+
 **AnchorFlow: Training-Free 3D Editing via Latent Anchor-Aligned Flows.**<br>
 *Zhenglin Zhou, Fan Ma, Chengzhuo Gui, Xiaobo Xia, Hehe Fan, Yi Yang, Tat-Seng Chua.*<br>
 arxiv 2025. [[PDF](https://arxiv.org/abs/2511.22357)] [[Code]](https://github.com/ZhenglinZhou/AnchorFlow)<br>
 
 **NANO3D: A Training-Free Approach for Efficient 3D Editing Without Masks.**<br>
 *Junliang Ye, Shenghao Xie, Ruowen Zhao, Zhengyi Wang, Hongyu Yan, Wenqiang Zu, Lei Ma, Jun Zhu.*<br>
-arxiv 2025. [[PDF](https://arxiv.org/abs/2510.15019)] [[Project](https://jamesyjl.github.io/Nano3D/)] [[Code]](https://github.com/JAMESYJL/Nano3D)<br>
+ICLR 2026. [[PDF](https://arxiv.org/abs/2510.15019)] [[Project](https://jamesyjl.github.io/Nano3D/)] [[Code]](https://github.com/JAMESYJL/Nano3D)<br>
 
 [🔝 Return to Top](#top)
 
@@ -835,7 +934,7 @@ arxiv 2026. [[PDF](https://arxiv.org/abs/2602.11769)] [[Project](https://aigeeks
 
 **Dynamic-eDiTor: Training-Free Text-Driven 4D Scene Editing with Multimodal Diffusion Transformer.**<br>
 *Dong In Lee, Hyungjun Doh, Seunggeun Chi, Runlin Duan, Sangpil Kim, Karthik Ramani.*<br>
-arxiv 2025. [[PDF](https://arxiv.org/abs/2512.00677)] [[Project](https://di-lee.github.io/dynamic-eDiTor/)]<br>
+CVPR 2026. [[PDF](https://arxiv.org/abs/2512.00677)] [[Project](https://di-lee.github.io/dynamic-eDiTor/)] [[Code](https://github.com/kuai-lab/cvpr26_Dynamic-eDiTor)]<br>
 
 
 
